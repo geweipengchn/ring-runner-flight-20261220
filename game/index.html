@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Runner — Valley Flight</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #07182b;
+    overflow: hidden;
+  }
+  #game {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+  }
+  #fallback {
+    color: #eaf4ff;
+    font-family: system-ui, sans-serif;
+    padding: 24px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<!--
+  Ring Runner: a keyboard-and-mouse flight game in plain static files.
+  Chase view over a river valley — snow-capped ridges, patchwork fields,
+  a bending river, eight gold rings and Runway 09 at the far end.
+  Altitude, speed and heading stay on the HUD; instruments stay lit.
+  W/S pitch, A/D bank, Shift/Ctrl throttle, Space boost, mouse steers
+  like a stick, Enter or click starts, R restarts.
+  src/config.js holds the constants, src/input.js the pilot intent,
+  src/world.js the flight model, src/render.js the canvas drawing and
+  src/main.js the fixed-step loop with its screenshot poses.
+  Nothing here reaches the network: open it and fly offline.
+-->
+<canvas id="game" width="1280" height="720"
+        aria-label="Ring Runner flight game canvas"></canvas>
+<noscript>
+  <p id="fallback">
+    Ring Runner needs JavaScript: thread the gold rings over the valley,
+    mind fuel and hull, and land on Runway 09.
+  </p>
+</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
